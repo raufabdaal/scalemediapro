@@ -46,6 +46,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =========================================================================
+    // MOBILE MENU TOGGLE
+    // =========================================================================
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active'); // for future animation
+        });
+
+        // Close menu when a link is clicked
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+
+    // =========================================================================
     // NAVIGATION STICKY BEHAVIOR
     // =========================================================================
 

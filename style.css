@@ -213,6 +213,29 @@ ul {
     font-size: 0.9375rem;
 }
 
+/* Mobile Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1000;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 2px;
+    background-color: var(--ink);
+    transition: var(--transition);
+}
+
+.navbar.scrolled-dark .menu-toggle .bar {
+    background-color: white;
+}
+
 /* ==========================================================================
    HERO SECTION
    ========================================================================== */
@@ -878,8 +901,32 @@ input::placeholder, textarea::placeholder {
 }
 
 @media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
     .nav-links {
-        display: none; /* simple mobile approach */
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: var(--bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        box-shadow: -10px 0 20px rgba(0,0,0,0.1);
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .navbar.scrolled-dark .nav-links {
+        background-color: var(--bg-dark);
     }
     
     .hero-title {
